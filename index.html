@@ -673,7 +673,7 @@ mark.hl { background: linear-gradient(var(--accent), var(--accent)) left 85% / 1
   @supports (animation-timeline: view()) {
     .progress { animation: grow linear both; animation-timeline: scroll(root); }
     mark.hl { animation: sweep linear both; animation-timeline: view(); animation-range: entry 60% cover 40%; }
-    .work-grid > .featured, .inbox-window, .reel-stage { animation: wipe linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .inbox-window, .reel-stage { animation: wipe linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
   }
 }
 @keyframes grow { to { transform: scaleX(1); } }
@@ -706,6 +706,60 @@ mark.hl { background: linear-gradient(var(--accent), var(--accent)) left 85% / 1
 .posts li { padding: 6px 0; }
 .posts a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .posts span { font-size: 13px; opacity: .7; margin-left: 8px; white-space: nowrap; }
+
+/* ─── STACKING ABELL CARDS ─── */
+.work-grid > .stack { grid-column: 1 / -1; margin-bottom: 40px; }
+.stack > .work-item.featured { border-radius: 24px; border: 0; margin-bottom: 24px; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; min-height: 380px; overflow: hidden; box-shadow: 0 -10px 30px rgba(15,15,15,.14); }
+.stack > #wi7 { background: var(--ink); color: var(--bg); }
+.stack > #wi8 { background: var(--accent); color: var(--ink); }
+.stack > #wi9 { background: var(--bg-card); color: var(--ink); margin-bottom: 0; }
+.stack .work-summary, .stack .work-summary:hover { padding: 32px; }
+.stack .work-detail-inner { padding: 32px; }
+@media (max-width: 900px) { .stack > .work-item.featured { grid-template-columns: 1fr; align-content: start; min-height: 0; } .stack .work-summary, .stack .work-summary:hover { padding: 28px 24px 0; } .stack .work-detail-inner { padding: 16px 24px 28px; } }
+@media (min-width: 901px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .stack > .work-item.featured { position: sticky; top: 92px; margin-bottom: 0; }
+  .stack > #wi8 { top: 112px; margin-top: 28vh; }
+  .stack > #wi9 { top: 132px; margin-top: 28vh; }
+  .stack::after { content: ''; display: block; height: 26vh; }
+}
+/* ─── FLIP-OVER VIDEOS ─── */
+.phone { border: 0; background: none; overflow: visible; transform-style: preserve-3d; cursor: pointer; }
+.flip { position: relative; flex: 1; min-height: 0; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.flip.turned { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; display: flex; flex-direction: column; border: 8px solid var(--ink); border-radius: 30px; overflow: hidden; background: var(--ink); color: var(--bg); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.back-face { transform: rotateY(180deg); background: var(--accent); color: var(--ink); justify-content: center; align-items: flex-start; gap: 14px; padding: 20px; }
+.back-face h4 { font-size: 22px; line-height: 1.1; margin: 0; font-family: inherit; text-transform: none; letter-spacing: -0.02em; color: inherit; }
+.back-face p { font-size: 15px; line-height: 1.5; margin: 0; }
+.turn { font: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+.front-face .turn { position: absolute; top: 10px; right: 10px; z-index: 2; color: #fff; background: rgba(15,15,15,.55); border: 1px solid rgba(255,255,255,.35); -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%); }
+.back-face .turn { background: var(--ink); color: var(--bg); border: 0; }
+@media (max-width: 900px) { .phone { perspective: 1000px; display: flex; } }
+/* ─── GLASS ─── */
+nav { background: rgba(15,15,15,.72); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); border: 1px solid rgba(255,255,255,.16); }
+.reel-controls { width: fit-content; margin-left: auto; margin-right: auto; padding: 8px; border-radius: 999px; position: relative; background: rgba(255,255,255,.45); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 8px 24px rgba(15,15,15,.12); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
+@media (pointer: coarse) { .front-face .turn { background: rgba(15,15,15,.82); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-reduced-transparency: reduce) { nav, .front-face .turn { background: rgba(15,15,15,.96); -webkit-backdrop-filter: none; backdrop-filter: none; } .reel-controls { background: var(--bg-card); } }
+@media (prefers-reduced-motion: reduce) { .flip { transition: none; } }
+/* clip, not hidden: hidden stops sticky cards from sticking */
+html, body { overflow-x: clip; }
+
+/* ─── ZOOM LENS ─── */
+.mail-img { cursor: crosshair; }
+.lens { position: fixed; width: 230px; height: 230px; margin: -115px 0 0 -115px; border-radius: 50%; border: 3px solid var(--ink); background-repeat: no-repeat; background-color: #fff; pointer-events: none; z-index: 300; box-shadow: 0 14px 40px rgba(15,15,15,.3); }
+.lens[hidden] { display: none; }
+/* ─── SPLIT-FLAP TITLE ─── */
+#flap { display: inline-block; perspective: 300px; text-align: left; }
+#flap span { display: inline-block; white-space: pre; }
+#flap span.tick { animation: flap .09s linear; }
+@keyframes flap { from { transform: rotateX(-85deg); } to { transform: rotateX(0); } }
+/* ─── ROW SPOTLIGHT ─── */
+@media (hover: hover) and (pointer: fine) {
+  .work-item:not(.featured) > .work-summary { background-image: radial-gradient(260px circle at var(--mx, -400px) var(--my, -400px), rgba(196,245,66,.5), transparent 70%); }
+}
+.pages-note { font-size: 13px; color: var(--ink-dim); text-align: center; }
+.pages { height: 620px; overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #e6e3db; }
+.pages .mail-img { margin: 0 auto 12px; }
+@media (max-width: 900px) { .pages { height: 460px; padding: 8px; } }
 </style>
 </head>
 <body>
@@ -741,7 +795,7 @@ mark.hl { background: linear-gradient(var(--accent), var(--accent)) left 85% / 1
     </div>
     <div class="item">
       <span style="color:var(--ink-dim)">Status</span>
-      <span class="status-badge">Digital Marketing Specialist at Abell</span>
+      <span class="status-badge" id="flap" aria-label="Digital Marketing Specialist at Abell">Digital Marketing Specialist at Abell</span>
     </div>
   </div>
 
@@ -792,6 +846,7 @@ mark.hl { background: linear-gradient(var(--accent), var(--accent)) left 85% / 1
 
   <div class="work-grid">
 
+    <div class="stack">
     <!-- 01 -->
     <div class="work-item featured" id="wi7">
       <div class="work-summary" onclick="toggleWork('wi7')">
@@ -860,6 +915,7 @@ mark.hl { background: linear-gradient(var(--accent), var(--accent)) left 85% / 1
         </div>
       </div>
     </div>
+    </div>
 
     <!-- VIDEO -->
     <div class="reel" aria-label="Short-form video">
@@ -867,24 +923,74 @@ mark.hl { background: linear-gradient(var(--accent), var(--accent)) left 85% / 1
       <div class="reel-stage">
         <div class="reel-ring">
           <figure class="phone" style="--i:0">
-            <video src="media/rodent.mp4" poster="media/rodent.jpg" muted loop playsinline preload="none" aria-label="Rodent Awareness Week"></video>
-            <figcaption><b>Rodent Awareness Week</b>English and French versions</figcaption>
+            <div class="flip">
+              <div class="face front-face">
+                <video src="media/rodent.mp4" poster="media/rodent.jpg" muted loop playsinline preload="none" aria-label="Rodent Awareness Week"></video>
+                <button type="button" class="turn" aria-label="What I did on Rodent Awareness Week">What I did</button>
+                <figcaption><b>Rodent Awareness Week</b>English and French versions</figcaption>
+              </div>
+              <div class="face back-face" inert>
+                <h4>Rodent Awareness Week</h4>
+                <p>Short-form edit with captions and B-roll, delivered in English and French.</p>
+                <button type="button" class="turn">Back to video</button>
+              </div>
+            </div>
           </figure>
           <figure class="phone" style="--i:1">
-            <video src="media/field.mp4" poster="media/field.jpg" muted loop playsinline preload="none" aria-label="Field Notes Friday"></video>
-            <figcaption><b>Field Notes Friday</b>Wildlife edition</figcaption>
+            <div class="flip">
+              <div class="face front-face">
+                <video src="media/field.mp4" poster="media/field.jpg" muted loop playsinline preload="none" aria-label="Field Notes Friday"></video>
+                <button type="button" class="turn" aria-label="What I did on Field Notes Friday">What I did</button>
+                <figcaption><b>Field Notes Friday</b>Wildlife edition</figcaption>
+              </div>
+              <div class="face back-face" inert>
+                <h4>Field Notes Friday</h4>
+                <p>A wildlife edition of Field Notes Friday: a short vertical video with on-screen text.</p>
+                <button type="button" class="turn">Back to video</button>
+              </div>
+            </div>
           </figure>
           <figure class="phone" style="--i:2">
-            <video src="media/french.mp4" poster="media/french.jpg" muted loop playsinline preload="none" aria-label="Social trend, in French"></video>
-            <figcaption><b>Social trend, in French</b>Instagram Reel</figcaption>
+            <div class="flip">
+              <div class="face front-face">
+                <video src="media/french.mp4" poster="media/french.jpg" muted loop playsinline preload="none" aria-label="Social trend, in French"></video>
+                <button type="button" class="turn" aria-label="What I did on Social trend, in French">What I did</button>
+                <figcaption><b>Social trend, in French</b>Instagram Reel</figcaption>
+              </div>
+              <div class="face back-face" inert>
+                <h4>Social trend, in French</h4>
+                <p>A social trend Reel made in French, with on-screen text and a cover image.</p>
+                <button type="button" class="turn">Back to video</button>
+              </div>
+            </div>
           </figure>
           <figure class="phone" style="--i:3">
-            <video src="media/heat.mp4" poster="media/heat.jpg" muted loop playsinline preload="none" aria-label="Heat Mapping"></video>
-            <figcaption><b>Heat Mapping</b>Product explainer</figcaption>
+            <div class="flip">
+              <div class="face front-face">
+                <video src="media/heat.mp4" poster="media/heat.jpg" muted loop playsinline preload="none" aria-label="Heat Mapping"></video>
+                <button type="button" class="turn" aria-label="What I did on Heat Mapping">What I did</button>
+                <figcaption><b>Heat Mapping</b>Product explainer</figcaption>
+              </div>
+              <div class="face back-face" inert>
+                <h4>Heat Mapping</h4>
+                <p>A captioned product explainer for Abell's Heat Mapping, also made in French.</p>
+                <button type="button" class="turn">Back to video</button>
+              </div>
+            </div>
           </figure>
           <figure class="phone" style="--i:4">
-            <video src="media/inside.mp4" poster="media/inside.jpg" muted loop playsinline preload="none" aria-label="Inside Abell"></video>
-            <figcaption><b>Inside Abell</b>Employee interview series</figcaption>
+            <div class="flip">
+              <div class="face front-face">
+                <video src="media/inside.mp4" poster="media/inside.jpg" muted loop playsinline preload="none" aria-label="Inside Abell"></video>
+                <button type="button" class="turn" aria-label="What I did on Inside Abell">What I did</button>
+                <figcaption><b>Inside Abell</b>Employee interview series</figcaption>
+              </div>
+              <div class="face back-face" inert>
+                <h4>Inside Abell</h4>
+                <p>I edit these employee interviews from raw footage to a finished vertical cut: trimming, tightening the story and adding name titles.</p>
+                <button type="button" class="turn">Back to video</button>
+              </div>
+            </div>
           </figure>
         </div>
       </div>
@@ -900,7 +1006,7 @@ mark.hl { background: linear-gradient(var(--accent), var(--accent)) left 85% / 1
       <h3>Newsletters &amp; email</h3>
       <div class="inbox-window">
         <div class="mail-list">
-          <button type="button" class="mail-row" aria-pressed="true" data-mail="0"><b>Winter 2026 newsletter</b><span>Company newsletter cover</span></button>
+          <button type="button" class="mail-row" aria-pressed="true" data-mail="0"><b>Winter 2026 newsletter</b><span>Company newsletter</span></button>
           <button type="button" class="mail-row" aria-pressed="false" data-mail="1"><b>12 Days of Giving</b><span>Campaign emails for Canada, the US and Quebec</span></button>
           <button type="button" class="mail-row" aria-pressed="false" data-mail="2"><b>Pest prevention newsletter</b><span>Customer newsletter</span></button>
         </div>
@@ -908,17 +1014,40 @@ mark.hl { background: linear-gradient(var(--accent), var(--accent)) left 85% / 1
           <article class="mail-pane" data-pane="0">
             <h4>Winter 2026 newsletter</h4>
             <p>I lay out company newsletters in Canva. This was the Winter 2026 issue.</p>
-            <img class="mail-img" src="media/winter.jpg" width="900" height="1100" loading="lazy" alt="Winter 2026 newsletter">
+            <p class="pages-note">Cover and three article pages. Scroll to read.</p>
+            <div class="pages" tabindex="0" role="region" aria-label="Winter 2026 newsletter pages">
+              <img class="mail-img" src="media/winter-1.jpg" width="800" height="1036" loading="lazy" alt="Winter 2026 newsletter, page 1">
+              <img class="mail-img" src="media/winter-2.jpg" width="800" height="1036" loading="lazy" alt="Winter 2026 newsletter, page 2">
+              <img class="mail-img" src="media/winter-3.jpg" width="800" height="1036" loading="lazy" alt="Winter 2026 newsletter, page 3">
+              <img class="mail-img" src="media/winter-4.jpg" width="800" height="1036" loading="lazy" alt="Winter 2026 newsletter, page 4">
+            </div>
           </article>
           <article class="mail-pane" hidden data-pane="1">
             <h4>12 Days of Giving</h4>
             <p>I prepared campaign emails for 12 Days of Giving, with versions for Canada, the US and Quebec.</p>
-            <img class="mail-img" src="media/giving.jpg" width="900" height="1039" loading="lazy" alt="12 Days of Giving">
+            <p class="pages-note">The full Day 1 email. Scroll to read.</p>
+            <div class="pages" tabindex="0" role="region" aria-label="12 Days of Giving email pages">
+              <img class="mail-img" src="media/giving-1.jpg" width="800" height="3152" loading="lazy" alt="12 Days of Giving email, page 1">
+            </div>
           </article>
           <article class="mail-pane" hidden data-pane="2">
             <h4>Pest prevention newsletter</h4>
             <p>A customer newsletter on seasonal pest prevention.</p>
-            <img class="mail-img" src="media/prevent.jpg" width="900" height="1584" loading="lazy" alt="Pest prevention newsletter">
+            <p class="pages-note">All 12 pages. Scroll to read.</p>
+            <div class="pages" tabindex="0" role="region" aria-label="Pest prevention newsletter pages">
+              <img class="mail-img" src="media/prevent-1.jpg" width="800" height="2134" loading="lazy" alt="Pest prevention newsletter, page 1">
+              <img class="mail-img" src="media/prevent-2.jpg" width="800" height="1789" loading="lazy" alt="Pest prevention newsletter, page 2">
+              <img class="mail-img" src="media/prevent-3.jpg" width="800" height="1833" loading="lazy" alt="Pest prevention newsletter, page 3">
+              <img class="mail-img" src="media/prevent-4.jpg" width="800" height="1871" loading="lazy" alt="Pest prevention newsletter, page 4">
+              <img class="mail-img" src="media/prevent-5.jpg" width="800" height="2000" loading="lazy" alt="Pest prevention newsletter, page 5">
+              <img class="mail-img" src="media/prevent-6.jpg" width="800" height="1829" loading="lazy" alt="Pest prevention newsletter, page 6">
+              <img class="mail-img" src="media/prevent-7.jpg" width="800" height="1583" loading="lazy" alt="Pest prevention newsletter, page 7">
+              <img class="mail-img" src="media/prevent-8.jpg" width="800" height="2002" loading="lazy" alt="Pest prevention newsletter, page 8">
+              <img class="mail-img" src="media/prevent-9.jpg" width="800" height="2295" loading="lazy" alt="Pest prevention newsletter, page 9">
+              <img class="mail-img" src="media/prevent-10.jpg" width="800" height="1976" loading="lazy" alt="Pest prevention newsletter, page 10">
+              <img class="mail-img" src="media/prevent-11.jpg" width="800" height="2499" loading="lazy" alt="Pest prevention newsletter, page 11">
+              <img class="mail-img" src="media/prevent-12.jpg" width="800" height="2134" loading="lazy" alt="Pest prevention newsletter, page 12">
+            </div>
           </article>
         </div>
       </div>
@@ -1438,7 +1567,7 @@ document.querySelectorAll('.work-item').forEach(item => {
     phones.forEach(el => {
       const v = el.querySelector('video'), r = el.getBoundingClientRect();
       const inView = wide.matches ? el.classList.contains('front') : r.left < innerWidth * .6 && r.right > innerWidth * .4;
-      if (visible && !paused && inView) v.play().catch(() => {}); else v.pause();
+      if (visible && !paused && inView && !el.querySelector('.flip').classList.contains('turned')) v.play().catch(() => {}); else v.pause();
     });
     pause.textContent = paused ? 'Play video' : 'Pause video';
     pause.setAttribute('aria-pressed', paused);
@@ -1446,17 +1575,31 @@ document.querySelectorAll('.work-item').forEach(item => {
   pause.addEventListener('click', () => { paused = !paused; play(); });
   ring.addEventListener('scroll', play, { passive: true });
   new IntersectionObserver(e => { visible = e[0].isIntersecting; play(); }, { threshold: .3 }).observe(stageEl);
+  function turn(el, on) {
+    el.querySelector('.flip').classList.toggle('turned', on);
+    el.querySelector('.front-face').inert = on;
+    el.querySelector('.back-face').inert = !on;
+  }
+  let dragged = false;
+  phones.forEach((el, i) => el.addEventListener('click', () => {
+    if (dragged) return;
+    if (wide.matches && !el.classList.contains('front')) { step = i; show(); return; }
+    const on = !el.querySelector('.flip').classList.contains('turned');
+    turn(el, on); play();
+    el.querySelector(on ? '.back-face .turn' : '.front-face .turn').focus({ preventScroll: true });
+  }));
+  wide.addEventListener('change', () => show());
   function show() {
     const front = ((step % phones.length) + phones.length) % phones.length;
-    phones.forEach((el, i) => { const n = phones.length; const o = ((i - front + n + Math.floor(n / 2)) % n) - Math.floor(n / 2); el.style.setProperty('--o', o); el.style.setProperty('--a', Math.abs(o)); el.classList.toggle('front', o === 0); });
+    phones.forEach((el, i) => { const n = phones.length; const o = ((i - front + n + Math.floor(n / 2)) % n) - Math.floor(n / 2); el.style.setProperty('--o', o); el.style.setProperty('--a', Math.abs(o)); el.classList.toggle('front', o === 0); if (o !== 0 && wide.matches) turn(el, false); el.querySelector('.flip').inert = wide.matches && o !== 0; });
     play();
   }
   document.querySelectorAll('[data-turn]').forEach(b => b.addEventListener('click', () => { step += +b.dataset.turn; show(); }));
   let x = null;
   const stage = ring.parentElement;
-  stage.addEventListener('pointerdown', e => { x = e.clientX; });
+  stage.addEventListener('pointerdown', e => { x = e.clientX; dragged = false; });
   stage.addEventListener('pointerup', e => {
-    if (x !== null && window.matchMedia('(min-width:901px)').matches && Math.abs(e.clientX - x) > 40) { step += e.clientX < x ? 1 : -1; show(); }
+    if (x !== null && window.matchMedia('(min-width:901px)').matches && Math.abs(e.clientX - x) > 40) { step += e.clientX < x ? 1 : -1; dragged = true; show(); }
     x = null;
   });
   show();
@@ -1519,6 +1662,58 @@ function updateClock() {
   if (el) el.textContent = 'Mississauga · ' + t;
 }
 updateClock(); setInterval(updateClock, 30000);
+</script>
+
+<script>
+// ─── ZOOM LENS + FULL VIEW ────────────────────────────
+(function () {
+  const imgs = document.querySelectorAll('.mail-img');
+  if (!imgs.length) return;
+  const lens = document.createElement('div'); lens.className = 'lens'; lens.hidden = true; lens.setAttribute('aria-hidden', 'true');
+  document.body.append(lens);
+  imgs.forEach(img => {
+    img.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = img.getBoundingClientRect(), z = 2.4;
+      lens.hidden = false;
+      lens.style.left = e.clientX + 'px'; lens.style.top = e.clientY + 'px';
+      lens.style.backgroundImage = 'url("' + img.src + '")';
+      lens.style.backgroundSize = r.width * z + 'px ' + r.height * z + 'px';
+      lens.style.backgroundPosition = (115 - 3 - (e.clientX - r.left) * z) + 'px ' + (115 - 3 - (e.clientY - r.top) * z) + 'px';
+    });
+    img.addEventListener('pointerleave', () => { lens.hidden = true; });
+  });
+  window.addEventListener('scroll', () => { lens.hidden = true; }, { passive: true, capture: true });
+})();
+
+// ─── SPLIT-FLAP TITLE (runs once) ─────────────────────
+(function () {
+  const el = document.getElementById('flap');
+  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const from = 'Marketing Coordinator at Abell', to = 'Digital Marketing Specialist at Abell';
+  const abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const cells = [...to].map((_, i) => { const c = document.createElement('span'); c.setAttribute('aria-hidden', 'true'); c.textContent = from[i] || ''; return c; });
+  el.textContent = ''; el.append(...cells);
+  setTimeout(() => cells.forEach((c, i) => {
+    let n = 4 + Math.floor(i / 3);
+    const t = setInterval(() => {
+      n -= 1;
+      c.textContent = n <= 0 || to[i] === ' ' ? to[i] : abc[Math.floor(Math.random() * 26)];
+      c.classList.remove('tick'); void c.offsetWidth; c.classList.add('tick');
+      if (n <= 0) clearInterval(t);
+    }, 90);
+  }), 1600);
+})();
+
+// ─── ROW SPOTLIGHT ────────────────────────────────────
+document.querySelectorAll('.work-item:not(.featured) > .work-summary').forEach(row => {
+  row.addEventListener('pointermove', e => {
+    const r = row.getBoundingClientRect();
+    row.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    row.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+  row.addEventListener('pointerleave', () => { row.style.removeProperty('--mx'); row.style.removeProperty('--my'); });
+});
 </script>
 </body>
 </html>
